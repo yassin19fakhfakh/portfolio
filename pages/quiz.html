@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IT Genius · Quiz informatique — Yassine Fakhfakh</title>
+    <meta name="description" content="Testez vos connaissances informatiques et découvrez mon projet de fin d’études en 15 questions avec correction expliquée.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="IT Genius · Quiz informatique — Yassine Fakhfakh">
+    <meta property="og:description" content="Testez vos connaissances informatiques et découvrez mon projet de fin d’études en 15 questions avec correction expliquée.">
+    <link rel="icon" href="../assets/photo-profil.png" type="image/png">
+    <link rel="icon" href="../assets/portrait.webp" type="image/webp">
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/internal.css">
+    <link rel="stylesheet" href="../css/content.css">
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/assistant.js"></script>
+    <script defer src="../js/quiz.js"></script>
+  </head>
+  <body id="haut" data-pages="./">
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="bar wrap">
+        <a class="brand" href="../index.html" aria-label="Yassine Fakhfakh — Accueil"><span class="brand-square" aria-hidden="true">YF</span><span class="brand-name">Yassine Fakhfakh</span></a>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Menu de navigation" aria-expanded="false" aria-controls="navigation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <nav class="nav" id="navigation" aria-label="Principale">
+          <a href="../index.html">Accueil</a>
+          <a href="parcours.html">Parcours</a>
+          <a href="experiences.html">Expériences</a>
+          <a href="competences.html">Compétences</a>
+          <a href="projets.html">Projets</a>
+          <details class="nav-more current">
+            <summary>Découvrir <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div>
+              <a href="certification.html">Certifications</a>
+              <a href="quiz.html" aria-current="page">Quiz IT Genius</a>
+            </div>
+          </details>
+        </nav>
+        <div class="bar-actions">
+          <button class="icon-btn theme-button" type="button" aria-label="Changer de thème"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5A9 9 0 0 1 8.5 4a9 9 0 1 0 11.5 11.5Z"/></svg></button>
+          <a class="nav-contact" href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"></div>
+    </header>
+    <main class="wrap page-main quiz-page" id="contenu" tabindex="-1">
+      <header class="page-intro">
+        <div>
+          <p class="kicker">Quiz interactif</p>
+          <h1>IT Genius<span class="blue">.</span></h1>
+          <p>Testez vos connaissances informatiques.</p>
+        </div>
+      </header>
+      <section class="quiz-box" id="quiz-shell">
+        <div id="quiz-start">
+          <p class="kicker">Le challenge</p>
+          <h2>Trois niveaux de cinq questions</h2>
+          <p>Choisissez une réponse parmi quatre. Les cinq dernières questions portent sur mon projet de fin d’études (PFE), le CRM Marketing Intelligent. Vous pouvez modifier vos réponses avant de valider.</p>
+          <ol class="tags" id="quiz-levels">
+            <li>Niveau 1 · Informatique générale</li>
+            <li>Niveau 2 · Connaissances techniques</li>
+            <li>Niveau 3 · Découvrez mon PFE</li>
+          </ol>
+          <div class="quiz-summary">
+            <span><strong>15</strong> questions</span>
+            <span><strong>3</strong> niveaux</span>
+            <span><strong id="best">—</strong> record local</span>
+          </div>
+          <button type="button" class="btn primary" id="start-quiz">Commencer le challenge</button>
+        </div>
+        <form id="game" hidden>
+          <div class="quiz-meta">
+            <strong id="step"></strong>
+            <span id="level"></span>
+          </div>
+          <progress id="progress" max="15" value="1" aria-label="Progression du quiz"></progress>
+          <fieldset>
+            <legend id="question" tabindex="-1"></legend>
+            <p class="answer-hint">Sélectionnez une réponse.</p>
+            <div id="choices"></div>
+          </fieldset>
+          <p id="quiz-error" class="error" role="alert"></p>
+          <div class="actions">
+            <button type="button" class="btn secondary" id="previous">Précédent</button>
+            <button type="submit" class="btn primary" id="advance">Suivant</button>
+          </div>
+        </form>
+        <div id="results" hidden>
+          <h2 tabindex="-1">Votre résultat</h2>
+          <div class="score-summary">
+            <div id="score-ring">
+              <strong id="percent"></strong>
+            </div>
+            <div>
+              <h3 id="score"></h3>
+              <p id="score-detail"></p>
+              <p id="score-message"></p>
+            </div>
+          </div>
+          <button type="button" class="btn primary" id="retry">Recommencer</button>
+          <h3 class="review-title">Correction des quinze questions</h3>
+          <ol id="review"></ol>
+        </div>
+        <noscript>Activez JavaScript pour commencer le quiz et calculer votre score.</noscript>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap foot-inner">
+        <div>
+          <strong>Yassine Fakhfakh<span class="blue">.</span></strong>
+          <p>Élève ingénieur en informatique · Sfax, Tunisie</p>
+        </div>
+        <nav aria-label="Pied de page">
+          <a href="projets.html">Projets</a>
+          <a href="quiz.html" aria-current="page">Quiz</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://www.linkedin.com/in/yassine-fakhfakh-03a634421/">LinkedIn</a>
+          <button class="assistant-launch" type="button" aria-haspopup="dialog" aria-controls="assistant">YF Assistant</button>
+          <a href="#haut">Retour en haut</a>
+        </nav>
+        <small>© 2026 Yassine Fakhfakh · Full Stack Developer</small>
+      </div>
+    </footer>
+    <dialog id="assistant" aria-labelledby="assistant-title">
+      <header class="dialog-bar">
+        <div>
+          <strong id="assistant-title">YF Assistant</strong>
+          <small>Assistant de navigation · réponses prédéfinies</small>
+        </div>
+        <button class="icon-btn" data-close aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </header>
+      <div class="assistant-log" role="log" aria-label="Conversation"></div>
+      <div class="quick-questions" aria-label="Questions rapides"></div>
+      <form class="ask-form">
+        <label for="ask">Votre question</label>
+        <div class="ask-line">
+          <input id="ask" maxlength="180" required autocomplete="off">
+          <button class="btn primary">Demander</button>
+        </div>
+      </form>
+      <button type="button" class="text-btn reset-chat">Réinitialiser la conversation</button>
+    </dialog>
+  </body>
+</html>
