@@ -1,3 +1,4 @@
+// Isole le code de l’assistant du reste de la page.
 (() => {
   const panel = document.querySelector('#assistant');
   const launcher = document.querySelector('.assistant-launch');
@@ -18,14 +19,26 @@
   let history = [];
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey) || '[]');
-    if (Array.isArray(saved)) history = saved.filter(item => typeof item === 'string').slice(-20);
+    if (Array.isArray(saved)) {
+      // Garde uniquement les questions enregistrées sous forme de texte.
+      history = saved.filter(item => typeof item === 'string').slice(-20);
+    }
   } catch { /* La conversation fonctionne aussi en mémoire. */ }
+  // Trouve le sujet qui correspond aux mots de la question.
   function answerTo(text) {
     const normalized = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll('’', "'");
     // Les sujets précis ont priorité sur les mots génériques comme « projet ».
     const priority = [topics[2], topics[5], topics[6], topics[4], topics[1], topics[0], topics[3]];
-    return priority.find(topic => topic.words.some(word => normalized.includes(word)));
+    // Sélectionne le premier sujet dont un mot-clé apparaît dans la question.
+    return priority.find(topic => {
+      // Vérifie les mots-clés de ce sujet.
+      return topic.words.some(word => {
+        // Compare le mot-clé à la question normalisée.
+        return normalized.includes(word);
+      });
+    });
   }
+  // Affiche un message et indique s’il vient du visiteur.
   function bubble(text, visitor = false) {
     const paragraph = document.createElement('p');
     paragraph.textContent = text;
@@ -33,6 +46,7 @@
     log.append(paragraph);
     return paragraph;
   }
+  // Affiche la question, la réponse correspondante et son lien éventuel.
   function drawExchange(text) {
     bubble(text, true);
     const topic = answerTo(text);
@@ -45,14 +59,17 @@
     }
     log.scrollTop = log.scrollHeight;
   }
+  // Reconstruit la conversation à partir de l’historique.
   function redraw() {
     log.replaceChildren();
     bubble('Bonjour ! Quelle rubrique du portfolio souhaitez-vous explorer ?');
     history.forEach(drawExchange);
   }
+  // Enregistre l’historique dans la session du navigateur.
   function persist() {
     try { sessionStorage.setItem(storageKey, JSON.stringify(history)); } catch { /* Facultatif. */ }
   }
+  // Ajoute une question, sauvegarde l’historique et rafraîchit la discussion.
   function ask(text) {
     if (!text.trim()) return;
     history.push(text.trim());
@@ -62,26 +79,33 @@
     question.value = '';
     question.focus();
   }
+  // Crée un bouton rapide pour chaque sujet proposé.
   topics.forEach(topic => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = topic.label;
+    // Envoie le sujet choisi comme une question rapide.
     button.addEventListener('click', () => ask(topic.label));
     panel.querySelector('.quick-questions').append(button);
   });
   redraw();
+  // Ouvre la fenêtre de discussion et affiche les derniers messages.
   launcher.addEventListener('click', () => {
     panel.showModal();
     log.scrollTop = log.scrollHeight;
   });
+  // Ferme la fenêtre de discussion.
   panel.querySelector('[data-close]').addEventListener('click', () => panel.close());
+  // Replace le focus sur le bouton d’ouverture après la fermeture.
   panel.addEventListener('close', () => launcher.focus({ preventScroll: true }));
+  // Efface l’historique et réinitialise la discussion.
   panel.querySelector('.reset-chat').addEventListener('click', () => {
     history = [];
     persist();
     redraw();
     question.focus();
   });
+  // Empêche le rechargement de la page et traite la question saisie.
   form.addEventListener('submit', event => {
     event.preventDefault();
     ask(question.value);

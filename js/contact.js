@@ -5,7 +5,10 @@
   const message = document.querySelector('#message');
   const send = document.querySelector('#send');
   const caption = send.querySelector('span');
-  const draft = document.querySelector('#contact-draft');
+  const mailDialog = document.querySelector('#contact-mail-dialog');
+  const mailClose = mailDialog.querySelector('[data-mail-close]');
+  const gmailLink = document.querySelector('#contact-gmail');
+  const outlookLink = document.querySelector('#contact-outlook');
   const endpoint = form.dataset.endpoint.trim();
   // Le service configuré doit accepter un POST FormData et répondre par HTTP 2xx en cas de succès.
   if (endpoint) {
@@ -30,8 +33,9 @@
     field.addEventListener('input', () => {
       if (field.hasAttribute('aria-invalid')) validate(field);
       status.textContent = '';
-      draft.hidden = true;
-      draft.removeAttribute('href');
+      mailDialog.close();
+      gmailLink.removeAttribute('href');
+      outlookLink.removeAttribute('href');
     });
   });
   message.addEventListener('input', count);
@@ -48,11 +52,15 @@
       const body = [values.get('message'), '', 'Type de demande : ' + values.get('type'),
         'Nom : ' + values.get('nom'), 'Adresse de réponse : ' + values.get('email')]
         .join('\n').replace(/\r?\n/g, '\r\n');
-      const subject = encodeURIComponent(values.get('sujet'));
-      draft.href = form.action + '?subject=' + subject + '&body=' + encodeURIComponent(body);
-      draft.hidden = false;
-      status.textContent = 'Brouillon préparé. Si votre messagerie ne s’ouvre pas, vous pouvez aussi me contacter sur LinkedIn.';
-      draft.click();
+      const recipient = new URL(form.action).pathname.replace(/^mailto:/, '');
+      const subject = values.get('sujet');
+      const gmailParams = new URLSearchParams({ view: 'cm', fs: '1', to: recipient, su: subject, body });
+      const outlookParams = new URLSearchParams({ to: recipient, subject, body });
+      gmailLink.href = 'https://mail.google.com/mail/?' + gmailParams.toString();
+      outlookLink.href = 'https://outlook.live.com/mail/0/deeplink/compose?' + outlookParams.toString();
+      status.textContent = 'Brouillon préparé. Choisissez Gmail ou Outlook, puis vérifiez et envoyez votre message.';
+      mailDialog.showModal();
+      gmailLink.focus({ preventScroll: true });
       return;
     }
     send.disabled = true;
@@ -71,5 +79,10 @@
       send.disabled = false;
       caption.textContent = 'Envoyer le message';
     }
+  });
+  mailClose.addEventListener('click', () => mailDialog.close());
+  mailDialog.addEventListener('close', () => send.focus({ preventScroll: true }));
+  [gmailLink, outlookLink].forEach(link => {
+    link.addEventListener('click', () => mailDialog.close());
   });
 })();

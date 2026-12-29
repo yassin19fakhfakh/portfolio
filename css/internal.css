@@ -438,6 +438,58 @@ input[type="radio"] { accent-color: var(--primary); }
 input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); }
 #length { display: block; text-align: right; color: var(--muted); }
 #delivery, #contact-status { margin: .8rem 0; }
+.mail-dialog {
+  width: min(31rem, calc(100% - 2rem));
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.mail-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(125deg, var(--purple-wash), transparent 75%) var(--surface);
+}
+.mail-dialog-head .kicker { margin-bottom: .25rem; font-size: .76rem; }
+.mail-dialog-head h2 { font-size: clamp(1.25rem, 4vw, 1.55rem); }
+.mail-dialog-close { width: 40px; min-height: 40px; }
+.mail-dialog-main { padding: clamp(1rem, 4vw, 1.4rem); }
+.mail-dialog-intro { color: var(--muted); font-size: .94rem; }
+.mail-provider-list { display: grid; gap: .65rem; margin-top: 1.1rem; }
+.mail-provider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .8rem;
+  min-height: 4.25rem;
+  padding: .7rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--heading);
+  background: var(--surface-2);
+  text-decoration: none;
+}
+.mail-provider:hover { border-color: var(--accent); background: var(--tint); }
+.mail-provider-mark {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--accent);
+  background: var(--surface);
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+.mail-provider-copy { display: grid; line-height: 1.4; }
+.mail-provider-copy small, .mail-provider-arrow { color: var(--muted); }
+.mail-provider-arrow { font-size: 1.2rem; }
+.mail-dialog-footnote { margin-top: 1rem; color: var(--muted); font-size: .82rem; }
 #quiz-error:not(:empty) { margin: .55rem 0; }
 
 @media (max-width: 870px) {

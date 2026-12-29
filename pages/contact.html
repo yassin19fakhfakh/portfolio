@@ -101,10 +101,36 @@
             <small id="message-error" class="error"></small>
           </div>
           <small id="length">0 / 2 000 caractères</small>
-          <p id="delivery">Votre messagerie par défaut ouvrira un brouillon. Relisez-le, puis cliquez sur « Envoyer ».</p>
+          <p id="delivery">Après validation, choisissez Gmail ou Outlook pour ouvrir un brouillon prérempli. Relisez-le, puis cliquez sur « Envoyer ».</p>
           <button class="btn primary" id="send" type="submit" aria-describedby="delivery"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Préparer mon e-mail</span></button>
           <p id="contact-status" role="status"></p>
-          <a id="contact-draft" class="inline-link" hidden>Rouvrir le brouillon</a>
+          <dialog id="contact-mail-dialog" class="mail-dialog" aria-labelledby="mail-dialog-title" aria-describedby="mail-dialog-description">
+            <header class="mail-dialog-head">
+              <div>
+                <p class="kicker">Votre message est prêt</p>
+                <h2 id="mail-dialog-title">Choisissez votre messagerie</h2>
+              </div>
+              <button class="icon-btn mail-dialog-close" type="button" data-mail-close aria-label="Fermer la fenêtre">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </header>
+            <div class="mail-dialog-main">
+              <p id="mail-dialog-description" class="mail-dialog-intro">Le brouillon contient déjà votre message et les informations du formulaire. Choisissez où l’ouvrir, puis relisez-le avant de l’envoyer.</p>
+              <div class="mail-provider-list" role="group" aria-label="Services de messagerie">
+                <a id="contact-gmail" class="mail-provider" target="_blank" rel="noopener">
+                  <span class="mail-provider-mark" aria-hidden="true">G</span>
+                  <span class="mail-provider-copy"><strong>Gmail</strong><small>Ouvrir dans Google</small></span>
+                  <span class="mail-provider-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a id="contact-outlook" class="mail-provider" target="_blank" rel="noopener">
+                  <span class="mail-provider-mark" aria-hidden="true">O</span>
+                  <span class="mail-provider-copy"><strong>Outlook</strong><small>Ouvrir dans Microsoft Outlook</small></span>
+                  <span class="mail-provider-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <p class="mail-dialog-footnote">L’envoi se fera depuis le compte de messagerie choisi.</p>
+            </div>
+          </dialog>
         </form>
       </div>
     </main>
